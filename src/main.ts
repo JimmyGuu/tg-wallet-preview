@@ -1,3 +1,4 @@
+import './vconsole'
 import { formatZatoshiAsZec, zecTextToZatoshis } from './amount'
 import {
   deleteSeed,
@@ -1193,7 +1194,8 @@ function spawnWorker(): void {
     if (generation !== workerGeneration) return
     onWorkerMessage(event as MessageEvent<WorkerMessage>)
   }
-  worker.onerror = () => {
+  worker.onerror = event => {
+    console.error(event.message || 'The wallet worker failed')
     if (generation !== workerGeneration) return
     rayonHost.dispose()
     wasmReady = false
