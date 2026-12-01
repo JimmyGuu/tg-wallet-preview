@@ -1,0 +1,9 @@
+{
+  // 只声明静态资源托管，本任务不登录、不部署。
+  "name": "tg-zcash",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
